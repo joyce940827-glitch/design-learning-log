@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>介面練習室｜五週學會手機介面設計</title>
+<style>
+:root{--bg:#FEF1FF;--pink:#E68EEE;--green:#00A320;--ink:#291D2A;--peach:#FFC7A2;--blue:#A3DDFF}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui}main{max-width:1080px;margin:auto;padding:24px}header{background:var(--pink);padding:30px;border-radius:26px}h1{font-size:clamp(30px,5vw,48px);margin:8px 0;line-height:1.3}h2,h3{line-height:1.4}nav,.row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button,a,input,textarea,select{font:inherit}button,.link{background:var(--green);color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}button.secondary{background:var(--bg)}button[aria-current=true]{background:var(--pink);font-weight:bold}button:disabled{background:var(--peach);cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:4px}section,.card{border:2px solid var(--pink);padding:24px;border-radius:22px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.peach{background:var(--peach)}.blue{background:var(--blue)}.card h3{margin-top:0}small{display:block}input:not([type=checkbox]),textarea,select{max-width:100%;padding:9px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}textarea{width:100%;min-height:100px}input[type=range]{width:100%;accent-color:var(--green)}progress{width:100%;accent-color:var(--green)}.phone{width:276px;max-width:100%;margin:16px auto;border:2px solid var(--ink);border-radius:26px;background:var(--blue);padding:25px 24px;overflow:hidden}.phone h3{margin:0 0 18px}.guide{border-left:2px dashed var(--ink);min-height:130px}.sample{width:150px;padding:10px 0;text-align:center;border-radius:10px;background:var(--pink);transform:translateX(24px)}.pill{display:inline-block;background:var(--peach);padding:4px 10px;border-radius:20px}.timer{font-size:48px;font-variant-numeric:tabular-nums}.muted{font-size:14px}label{display:block;margin:12px 0}a{color:var(--ink);text-underline-offset:4px}li{margin:8px 0}#feedback{min-height:58px;font-weight:bold}#notice{padding:10px 0} [hidden]{display:none!important} @media(max-width:650px){main{padding:14px}.grid{grid-template-columns:1fr}section,.card{padding:18px}header{padding:24px}nav button{flex:1 1 40%}}
+.inspiration{background:var(--bg);box-shadow:5px 5px var(--pink);padding:18px}
+.issue,.credit{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.issue span{background:var(--blue);border-radius:30px;padding:2px 10px}
+.inspiration h2{margin:6px 0;font-size:26px}
+#wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:340px;margin:16px auto;overflow-y:auto;scroll-snap-type:y proximity;scrollbar-width:none;overscroll-behavior:contain}
+#wall article{scroll-snap-align:start;min-width:0}
+.shot{display:block;width:100%;padding:0;aspect-ratio:9/16;overflow:hidden;border-radius:17px;background:var(--blue);border:2px solid var(--ink);touch-action:pan-y;-webkit-touch-callout:none;user-select:none}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.credit{height:30px}.credit a{font-size:14px}.credit span{font-size:12px}
+@media(max-width:370px){.credit span{display:none}}
+@media(min-width:651px){main{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}main>*{grid-column:1/-1}.grid{display:contents}.grid>div{grid-column:1;grid-row:4/6}.grid>.blue{grid-column:2;grid-row:4}main>section{grid-column:2;grid-row:5;min-width:0;align-self:start}}
+#viewer{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--ink);cursor:zoom-out}
+#viewer img{width:100%;height:100%;object-fit:contain}
+body:has(dialog[open]){overflow:hidden}
+.shot{cursor:zoom-in}
+.source{background:var(--bg);color:var(--ink);border:2px solid;border-radius:22px;padding:26px;max-width:90vw}
+.source a{display:block;margin:15px 0;overflow-wrap:anywhere;font-weight:bold}
+.source::backdrop{background:#291D2Acc}
+</style></head><body><main>
+<header><small>眼睛觀察 × 雙手實作 · 從跟著做，到自己完成</small><h1>你的手機介面練習室</h1><p>每天練習 23 分鐘，五週完成三頁可點擊的手機介面。</p><span class="pill">第一步：把按鈕對齊</span></header>
+<p id="notice" role="status" aria-live="polite"></p>
+<nav aria-label="學習區域"><button data-tab="practice" aria-current="true">動手練習</button><button data-tab="plan">五週課程</button><button data-tab="works">三頁作品</button><button data-tab="journal">學習紀錄</button></nav>
+<div class="grid"><div style="min-width:0"><aside class="card peach"><h2>今天的 23 分鐘</h2><div class="timer" id="clock" role="timer">23:00</div><div class="row"><button id="start">開始計時</button><button id="reset" class="secondary">重設計時</button></div><small>3 分鐘觀察、15 分鐘動手、5 分鐘回顧。計時結束會在此頁提醒；關閉網頁不會發通知。</small></aside>
+<aside class="card inspiration">
+  <div class="issue">介面選集　/　01 <span>10 件作品</span></div>
+  <h2>手機設計靈感</h2>
+  <small id="helpWall">點圖放大，再點收回。長按看網址，往下滑看更多。</small>
+  <div id="wall" tabindex="0" aria-label="手機首頁參考"></div>
+  <small>手機截圖取自 <a href="https://screenrove.com/mobile/home" target="_blank" rel="noopener">Screenrove</a></small>
+</aside></div><aside class="card blue" style="align-self:start"><h2>今天的足跡</h2><p id="stats"></p><progress id="dailyProgress" max="3" value="0" aria-label="今日完成題數，目標三題"></progress><p class="muted">先完成三題，再把同樣的原則帶到 Figma。</p></aside></div>
+<section id="practice"><h2>練習一個細節，就有進步</h2><label>練習項目 <select id="mode"><option value="align">左側對齊</option><option value="space">固定間距</option><option value="style">一致的按鈕樣式</option></select></label><p id="task"></p><div class="phone"><h3>我的聲音收藏</h3><div class="guide"><div id="sample" class="sample">開始收聽</div><p id="second">把喜歡的聲音留在這裡。</p></div></div><div id="adjust"><label for="position" id="rangeLabel">按鈕水平偏移</label><input id="position" type="range" min="-24" max="48" step="4" value="24"><output id="value" for="position"></output></div><div id="choices" class="row" hidden><button data-answer="same">圓角、大小、字體都一致</button><button data-answer="mixed" class="secondary">每個按鈕都用不同樣式</button></div><div class="row"><button id="check">檢查答案</button><button id="next" class="secondary">重新出題</button><button id="hint" class="secondary">給我提示</button></div><p id="feedback" role="status" aria-live="polite"></p><aside class="card peach"><h3>帶回 Figma 實作</h3><p id="figma"></p><a href="https://www.figma.com/" target="_blank" rel="noopener">開啟 Figma（需自行登入）</a></aside></section>
+<section id="plan" hidden><h2>五週路線</h2><p>每週六次、每次 23 分鐘是假設；可依你的生活調整。勾選代表已實作並檢查，不只是讀過。</p><div id="lessons"></div><progress id="courseProgress" max="5" value="0" aria-label="五週課程完成進度"></progress></section>
+<section id="works" hidden><h2>把練習變成三頁作品</h2><p>這裡保存作品連結與檢核，實際畫面請在 Figma 製作。連結只存在這個瀏覽器，不會自動上傳。</p><div id="projects"></div></section>
+<section id="journal" hidden><h2>留下今天學會的一件事</h2><label for="note">今天卡在哪裡？你怎麼解決？</label><textarea id="note" placeholder="例如：原本用眼睛猜位置，後來把兩個物件的左側座標設成一樣。"></textarea><button id="saveNote">儲存今日回顧</button><p id="noteStatus" role="status"></p><h3>最近的練習</h3><div id="history"></div><button id="export" class="secondary">下載學習紀錄備份</button><p class="muted">紀錄按裝置、瀏覽器和開啟網址分開保存。清除瀏覽資料可能遺失，建議定期下載備份。</p></section>
+<footer><p>五週目標來自你的學習條件卡。學習卡原文保持不變。</p></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='interface-learning-v1';
+const dateKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let data={days:{},lessons:[],projects:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object'&&x.days&&typeof x.days==='object'&&!Array.isArray(x.days)&&Array.isArray(x.lessons)&&x.projects&&typeof x.projects==='object')data=x}catch(e){$('notice').textContent='無法讀取舊紀錄；本次仍可練習，請使用下載備份。'}
+function day(){const k=dateKey();if(!data.days[k]||typeof data.days[k]!=='object')data.days[k]={attempts:0,correct:0,sessions:0,note:''};return data.days[k]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){$('notice').textContent='瀏覽器無法保留紀錄；本次仍可練習，離開前請下載備份。'}}
+function renderStats(){const d=day();$('stats').textContent=`已作答 ${d.attempts||0} 次 · 完成 ${d.correct||0} 題 · 完成專注 ${d.sessions||0} 次`;$('dailyProgress').value=Math.min(3,d.correct||0)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-current',String(on));$(x.dataset.tab).hidden=!on});if(b.dataset.tab==='journal')renderHistory()});
+const exercises={align:{task:'把「開始收聽」的左邊緣移到虛線上，讓按鈕與標題左側對齊。',hint:'虛線就是共同起點：水平偏移應為 0 像素。',figma:'在 Figma 畫一個手機框架，放入標題與按鈕。選取兩個物件，使用左側對齊，確認它們左側座標相同。'},space:{task:'把標題下方與按鈕上方的空隙調成 16 像素，練習固定間距。',hint:'以 8 像素為單位，兩格就是 16 像素。',figma:'在 Figma 把標題、按鈕放入自動排版，將物件間距設為 16。新增另一個按鈕，觀察間距是否一致。'},style:{task:'同一種主要操作應該使用哪一組樣式？選一個答案。',hint:'同樣用途的按鈕，要讓人一眼認出它們是一組。',figma:'製作一個主要按鈕元件，再複製兩個實例。保持字體、圓角、高度一致，只更換按鈕上的文字。'}};
+let locked=false;
+function updateSample(){const v=Number($('position').value), space=$('mode').value==='space';$('sample').style.transform=`translateX(${space?0:v}px)`;$('sample').style.marginTop=space?v+'px':'0';$('value').textContent=v+' 像素'}
+function newQuestion(){locked=false;const m=$('mode').value,e=exercises[m];$('task').textContent=e.task;$('figma').textContent=e.figma;$('feedback').textContent='';$('adjust').hidden=m==='style';$('choices').hidden=m!=='style';$('check').hidden=m==='style';$('check').disabled=false;$('position').min=m==='space'?0:-24;$('position').max=m==='space'?40:48;$('position').value=m==='space'?32:24;$('rangeLabel').textContent=m==='space'?'標題與按鈕的間距':'按鈕水平偏移';document.querySelector('.phone h3').style.marginBottom=m==='space'?'0':'18px';document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=false);updateSample()}
+function answer(ok){if(locked)return;const d=day();d.attempts=(d.attempts||0)+1;if(ok){d.correct=(d.correct||0)+1;locked=true;$('check').disabled=true;document.querySelectorAll('[data-answer]').forEach(b=>b.disabled=true)}$('feedback').textContent=ok?'完成！把這個原則帶回 Figma，再按「重新出題」練一次。':'還差一點，觀察虛線或間距，調整後再試。這次嘗試也會留下紀錄。';save();renderStats()}
+$('mode').onchange=newQuestion;$('position').oninput=updateSample;$('next').onclick=newQuestion;$('hint').onclick=()=>{$('feedback').textContent=exercises[$('mode').value].hint};$('check').onclick=()=>answer(Number($('position').value)===($('mode').value==='space'?16:0));document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>answer(b.dataset.answer==='same'));
+let remaining=23*60,deadline=null,interval=null;
+function displayClock(){$('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function tick(){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));displayClock();if(remaining===0){clearInterval(interval);interval=null;deadline=null;day().sessions=(day().sessions||0)+1;save();renderStats();$('notice').textContent='23 分鐘完成！請休息一下，並在學習紀錄寫下今天的發現。';$('start').textContent='再練 23 分鐘'}}
+$('start').onclick=()=>{if(interval){remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));clearInterval(interval);interval=null;deadline=null;displayClock();$('start').textContent='繼續計時'}else{if(remaining===0)remaining=23*60;deadline=Date.now()+remaining*1000;interval=setInterval(tick,500);$('start').textContent='暫停計時';displayClock()}};
+$('reset').onclick=()=>{clearInterval(interval);interval=null;deadline=null;remaining=23*60;displayClock();$('start').textContent='開始計時'};
+const lessons=[['對齊基礎','畫 390 × 844 的手機框架，放標題與主要按鈕，讓左側邊界一致。','檢查兩個物件左側座標相同。'],['間距與排版','用自動排版建立三個清單項目，項目間距設為 16 像素。','更改一段文字後，其他項目仍保持固定間距。'],['可重用樣式','把主要按鈕做成元件，製作首頁與內容頁共用的按鈕。','修改主元件時，兩頁的按鈕一起更新。'],['三頁連接','製作首頁、內容頁、收藏頁，設定按鈕點擊後的頁面連接。','在預覽中依序走完三頁，並且能返回首頁。'],['獨立完成與檢查','不看教學重新整理三頁，請朋友試著完成一次收藏操作。','記下一個卡住的地方，修正後重新測試。']];
+function renderLessons(){$('lessons').replaceChildren();lessons.forEach((l,i)=>{const box=document.createElement('article');box.className='card '+(i%2?'blue':'peach');const h=document.createElement('h3');h.textContent=`第 ${i+1} 週｜${l[0]}`;const p=document.createElement('p');p.textContent=l[1];const s=document.createElement('p');s.textContent='驗收：'+l[2];const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=data.lessons.includes(i);label.append(c,' 我已實作並通過這週檢查');c.onchange=()=>{data.lessons=data.lessons.filter(x=>x!==i);if(c.checked)data.lessons.push(i);save();$('courseProgress').value=data.lessons.length};box.append(h,p,s,label);$('lessons').append(box)});$('courseProgress').value=data.lessons.length}
+function safeURL(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+function renderProjects(){['首頁','內容頁','收藏頁'].forEach((name,i)=>{const box=document.createElement('article');box.className='card '+(i%2?'blue':'peach');const h=document.createElement('h3');h.textContent=`第 ${i+1} 頁｜${name}`;const state=data.projects[i]||{url:'',checks:[]};data.projects[i]=state;if(!Array.isArray(state.checks))state.checks=[];const label=document.createElement('label');label.textContent='作品連結';const input=document.createElement('input');input.type='url';input.placeholder='https://www.figma.com/…';input.value=state.url||'';label.append(input);const status=document.createElement('p');status.setAttribute('role','status');const link=document.createElement('a');link.textContent='打開這頁作品';link.target='_blank';link.rel='noopener';function sync(){const url=safeURL(state.url);link.hidden=!url;if(url)link.href=url}sync();const btn=document.createElement('button');btn.textContent='儲存連結';btn.onclick=()=>{const v=input.value.trim();if(v&&!safeURL(v)){status.textContent='請填寫完整的 http 或 https 網址。';return}state.url=v;save();sync();status.textContent='已儲存這頁作品連結。'};box.append(h,label,btn,status,link);['標題與主要按鈕對齊','同類元素的間距一致','主要按鈕樣式一致','預覽時可進入並離開這一頁'].forEach((text,j)=>{const lab=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=state.checks.includes(j);lab.append(c,' '+text);c.onchange=()=>{state.checks=state.checks.filter(x=>x!==j);if(c.checked)state.checks.push(j);save()};box.append(lab)});$('projects').append(box)})}
+function renderHistory(){$('note').value=day().note||'';$('history').replaceChildren();const keys=Object.keys(data.days).sort().reverse();if(!keys.length)$('history').textContent='開始練習後，這裡會出現紀錄。';keys.slice(0,30).forEach(k=>{const d=data.days[k],p=document.createElement('p');p.textContent=`${k}｜完成 ${d.correct||0} 題，作答 ${d.attempts||0} 次，專注 ${d.sessions||0} 次。${d.note||'尚未寫回顧。'}`;$('history').append(p)})}
+$('saveNote').onclick=()=>{day().note=$('note').value.trim();save();$('noteStatus').textContent='已儲存今天的回顧。';renderHistory()};$('export').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='介面學習紀錄-'+dateKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+renderStats();newQuestion();renderLessons();renderProjects();
+</script><script>
+const picks=[
+ ['Stripe','stripe.com','漸層配色'],['Linear','linear.app','深色層次'],
+ ['Duolingo','www.duolingo.com','角色引導'],['Figma','www.figma.com','標題斷行'],
+ ['Airbnb','www.airbnb.com','搜尋入口'],['Raycast','www.raycast.com','光影焦點'],
+ ['Notion','www.notion.com','留白節奏'],['Framer','www.framer.com','字級對比'],
+ ['Slack','slack.com','主按鈕'],['Miro','miro.com','圖文比例']
+];
+const viewer=document.createElement('dialog');
+viewer.setAttribute('aria-label','手機首頁大圖，點一下收回');
+viewer.id='viewer';document.body.append(viewer);
+viewer.onclick=()=>viewer.close();
+const source=document.createElement('dialog');
+source.className='source';source.setAttribute('aria-label','原站網址');
+document.body.append(source);
+function holdForURL(button,link){
+ let timer,x,y,held=false;
+ function reveal(){
+   held=true;
+   const url=link.cloneNode(),close=document.createElement('button');
+   url.textContent=url.href;close.textContent='關閉';close.onclick=()=>source.close();
+   source.replaceChildren('點網址前往原站',url,close);source.showModal();
+ }
+ button.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   held=false;x=e.clientX;y=e.clientY;
+   timer=setTimeout(reveal,550);
+ };
+ button.onpointermove=e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>9)clearTimeout(timer)};
+ button.onpointercancel=button.onpointerup=button.onpointerleave=()=>clearTimeout(timer);
+ button.oncontextmenu=e=>{e.preventDefault();clearTimeout(timer);if(!held)reveal()};
+ button.addEventListener('click',e=>{if(held&&e.detail){e.stopImmediatePropagation();e.preventDefault()}},true);
+}
+const wall=$('wall');
+for(const [name,host,focus] of picks){
+ const card=document.createElement('article'),shot=document.createElement('button');
+ const image=new Image(),credit=document.createElement('div'),link=document.createElement('a'),tag=document.createElement('span');
+ link.href='https://'+host+'/';link.target='_blank';link.rel='noopener noreferrer';link.textContent=name+' ↗';
+ tag.textContent=focus;credit.className='credit';credit.append(link,tag);
+ image.alt=name+' 手機首頁';image.src='https://screenrove.com/captures/thumbs-md/'+name.toLowerCase()+'-mobile-home.webp';
+ image.onerror=()=>{shot.textContent='查看 '+name+' 原站';shot.onclick=()=>link.click()};
+ shot.className='shot';shot.append(image);shot.onclick=()=>{
+   viewer.replaceChildren(image.cloneNode());viewer.showModal();
+ };
+ holdForURL(shot,link);card.append(shot,credit);wall.append(card);
+}
+new ResizeObserver(()=>{wall.style.height=(2*wall.firstElementChild.getBoundingClientRect().height+14)+'px'}).observe(wall.firstElementChild);
+</script></body></html>
